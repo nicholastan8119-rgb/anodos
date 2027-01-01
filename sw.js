@@ -1,6 +1,6 @@
 /* Anodos service worker: the app opens without a connection, and is always the newest one when there is a connection */
-const V='13-28933579',APP='anodos-app-'+V,ART='anodos-art-1',LATE=3000;
-const CORE=['app.html','index.html','privacy.html','manifest.webmanifest','claude.js','icon.png','icon-192.png','lang/es.json?13','lang/ms.json?13','lang/zh-Hans.json?13','lang/zh-Hant.json?13'];
+const V='14-f24618e6',APP='anodos-app-'+V,ART='anodos-art-1',LATE=3000;
+const CORE=['app.html','index.html','privacy.html','manifest.webmanifest','claude.js','icon.png','icon-192.png','lang/es.json?14','lang/ms.json?14','lang/zh-Hans.json?14','lang/zh-Hant.json?14'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(APP);
   await c.add(new Request('app.html',{cache:'reload'}));           // without this one there is no app, so it must work
