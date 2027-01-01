@@ -1,10 +1,5 @@
 Anodos uses these open source works. Thank you.
 
-Paper Shaders (the moving light behind the home screen)
-  Copyright 2026 Paper. Apache License 2.0. Powered by Paper Shaders: https://shaders.paper.design
-  https://github.com/paper-design/shaders
-  Used unchanged: ShaderMount and the mesh gradient, bundled into app.html.
-
 Kokoro (the recorded voice in voice/)
   Kokoro-82M, by hexgrad. Apache License 2.0. https://github.com/hexgrad/kokoro
   The lines were recorded in advance with the stock voices af_heart and bm_george,
