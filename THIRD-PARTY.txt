@@ -12,6 +12,45 @@ free-exercise-db (names of exercises and the muscle each one trains)
 Anthropic SDK (claude.js, only used when you connect your own key)
   See claude.LICENSE.txt
 
+The paintings
+  All paintings are from The Metropolitan Museum of Art, New York, and are in the
+  public domain (The Met Open Access, CC0). They are cropped for the screen.
+  Anodos is not connected to or endorsed by the museum. Each one can be seen at
+  https://www.metmuseum.org/art/collection/search/<number>
+
+  Claude Monet, Morning on the Seine near Giverny, 1897 (437125)
+  Joseph Mallord William Turner, Venice, from the Porch of Madonna della Salute, c. 1835 (437853)
+  Giovanni Battista Tiepolo, The Apotheosis of the Spanish Monarchy, 1760s (437792)
+  Claude Monet, The Palazzo Ducale, Seen from San Giorgio Maggiore, 1908 (437129)
+  Caspar David Friedrich, Two Men Contemplating the Moon, c. 1825-30 (438417)
+  El Greco, View of Toledo, c. 1599-1600 (436575)
+  Claude Monet, The Houses of Parliament (Effect of Fog), 1903-4 (437128)
+  Claude Monet, Haystacks (Effect of Snow and Sun), 1891 (437122)
+  Thomas Eakins, The Champion Single Sculls, 1871 (10819)
+  Camille Corot, A Woman Reading, 1869-70 (435991)
+  Albrecht Durer, Melencolia I, 1514 (336228)
+  Albrecht Durer, Saint Jerome in His Study, 1514 (336229)
+  Ralph Earl, Elijah Boardman, 1789 (10830)
+  Pieter Bruegel the Elder, The Harvesters, 1565 (435809)
+  Jean Honore Fragonard, The Love Letter, early 1770s (436322)
+  Jean Simeon Chardin, Soap Bubbles, c. 1733-34 (435888)
+  Marie Denise Villers, Marie Josephine Charlotte du Val d'Ognes, 1801 (437903)
+  Antoine Watteau, Mezzetin, c. 1718-20 (437926)
+  Johannes Vermeer, Young Woman with a Water Pitcher, c. 1662 (437881)
+  Camille Pissarro, The Boulevard Montmartre on a Winter Morning, 1897 (437310)
+  Joseph Mallord William Turner, Whalers, c. 1845 (437854)
+  Claude Monet, Rouen Cathedral: The Portal (Sunlight), 1894 (437124)
+  Alfred Sisley, Sahurs Meadows in Morning Sun, 1894 (437683)
+  Claude Monet, Garden at Sainte-Adresse, 1867 (437133)
+  Claude Monet, Bridge over a Pond of Water Lilies, 1899 (437127)
+  Vincent van Gogh, Wheat Field with Cypresses, 1889 (436535)
+  Claude Monet, Bouquet of Sunflowers, 1881 (437112)
+  John Constable, Salisbury Cathedral from the Bishop's Grounds, c. 1825 (435922)
+  Jacob van Ruisdael, Wheat Fields, c. 1670 (437549)
+
+The sun and its hands
+  Drawn for Anodos. Not taken from any other work.
+
 The Apache License 2.0 in full:
 
                                  Apache License
