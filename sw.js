@@ -1,5 +1,5 @@
 /* Anodos service worker: the app opens without a connection, and is always the newest one when there is a connection */
-const V='13-caa571c7',APP='anodos-app-'+V,ART='anodos-art-1',LATE=3000;
+const V='13-28933579',APP='anodos-app-'+V,ART='anodos-art-1',LATE=3000;
 const CORE=['app.html','index.html','privacy.html','manifest.webmanifest','claude.js','icon.png','icon-192.png','lang/es.json?13','lang/ms.json?13','lang/zh-Hans.json?13','lang/zh-Hant.json?13'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(APP);

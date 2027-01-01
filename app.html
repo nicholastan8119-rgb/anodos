@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pgYl5qpcVrtdR/tpgRAWquBx9hcB0KJh1YONgnA1ChI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.anthropic.com; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4aGYvijYZXFKyvdOzmSYh6KQX0KKSSSWACORNfAFeFg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https://api.anthropic.com; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>Anodos</title>
 <meta name="description" content="Press Start, go and do it. The days you show up turn gold. Free, no account, and your records stay on your phone.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -207,11 +207,12 @@ html:lang(zh-Hans) body{font-family:Schola,Georgia,"Songti SC","STSong","Noto Se
 input[type=time].txt{min-height:58px}.opt[aria-pressed=true] svg{fill:none;stroke:currentColor;stroke-width:2.4}.cta[disabled]{pointer-events:none}
 .opt .g{flex:1 0 44%}.opt span:last-child{text-align:right;min-width:0}
 .seg button{min-width:0;padding-inline:4px}:lang(es) .seg button,:lang(ms) .seg button{font-size:clamp(12px,3.7vw,16px)}
-html:lang(zh) :is(h1,h2,.hey b,.hey span,#ln,.lede){word-break:keep-all;overflow-wrap:anywhere}
+html:lang(zh) :is(h1,h2,.hey b,.hey span,#ln,.lede){word-break:normal;line-break:strict;text-wrap:balance}
 :lang(es) .wxs button,:lang(ms) .wxs button{font-size:12px}
 @media(max-width:350px){#edit .m{width:40px;height:40px}:lang(ms) .gr .row,:lang(es) .gr .row{font-size:15px;gap:6px}#edit .card h3{font-size:16px;overflow-wrap:normal;hyphens:auto}}
 .scrolls>.p{overflow-x:clip}
-</style>
+
+html:lang(zh) .zhk{word-break:keep-all!important}</style>
 </head><body>
 <div id="app"><div id="lit" aria-hidden="true"></div><main class="scrolls" id="page"></main><button id="mini" data-a="open" hidden></button><nav id="nav"></nav>
  <section class="over" id="view" aria-label="Details"></section><section class="over" id="run" aria-label="Session"><div id="runTop"></div><div class="scrolls" id="runs"></div><div id="dock"></div></section><section class="over" id="edit" aria-label="Edit plan"></section><section class="over" id="end" aria-label="Save session"></section><section class="over" id="say" aria-label="Speech"></section><section class="over" id="rcp" aria-label="Your day"></section>
@@ -252,10 +253,12 @@ const LET=/\p{L}/u,tr=s=>{if(!DIC||!s||!LET.test(s))return s;const k=s.trim().re
 /* typed in your own language, kept under the name the app already knows */
 const rev=n=>{if(!DIC)return n;REV??=new Map([...Object.values(SHELF).flat(),...[...EXM.values()].map(x=>x.n)].filter(x=>Object.hasOwn(DIC,x)).map(x=>[DIC[x].toLowerCase(),x]));return REV.get(n.toLowerCase())||n},both2=n=>DIC&&Object.hasOwn(DIC,n)?(n+' '+DIC[n]).toLowerCase():n.toLowerCase(),andL=L=>L.map(tr).join(L1==='en'?' and ':ZH?'、':', ');
 const ATT=['aria-label','placeholder','alt'],trN=n=>{const p=n.parentElement;if(!p||p.closest('[data-u],script,style,textarea'))return;const t=tr(n.data);if(t!==n.data)n.data=t},trE=e=>{if(e.closest('[data-u]'))return;for(const a of ATT)if(e.hasAttribute(a)){const v=e.getAttribute(a),t=tr(v);if(t!==v)e.setAttribute(a,t)}};
+/* Chinese headings: a clause that fits on one line stays in one piece */
+const fitZ=()=>{if(ZH)for(const e of document.querySelectorAll('h1,h2,.hey b,.hey span,#ln,.lede')){const w=e.parentElement?.clientWidth;if(!w)continue;const k=e.textContent+'|'+w;if(e._k===k)continue;e._k=k;const c=getComputedStyle(e.parentElement),W=w-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),n=Math.max(0,...(e.textContent.match(/[^，。、！？：；\s]+[，。、！？：；]?/g)||[]).map(x=>[...x].reduce((t,c)=>t+(c>'\u2e7f'?1:.6),0)));e.classList.toggle('zhk',n*parseFloat(getComputedStyle(e).fontSize)<=W-2)}};
 const trT=r=>{if(r.nodeType===3)return trN(r);if(r.nodeType!==1||/^(SCRIPT|STYLE)$/.test(r.tagName))return;trE(r);r.querySelectorAll('[aria-label],[placeholder],[alt]').forEach(trE);const w=document.createTreeWalker(r,4);while(w.nextNode())trN(w.currentNode)};
 const SPEAK=async()=>{if(L1==='en')return;const h=document.documentElement,see=()=>{h.style.visibility=''};h.style.visibility='hidden';const t=setTimeout(see,2500);
  try{const o=await(await fetch(`lang/${L1}.json?13`)).json(),q=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');DIC=o.d;Q1=o.q;PAT=o.p.map(([k,v])=>[new RegExp('^'+k.split(/([#*])/).map(x=>x==='#'?'(\\d(?:[\\d.,\\u00a0\\u202f]*\\d)?)':x==='*'?k.startsWith('* #')?'([^,]+?)':'((?:(?!\\. ).)+?)':q(x)).join('')+'$','u'),v]);TC.clear();
-  new MutationObserver(L=>{for(const m of L)if(m.type==='characterData')trN(m.target);else if(m.type==='attributes')trE(m.target);else m.addedNodes.forEach(trT)}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATT});render();if(S.ses)drawRun();trT(document.body)}catch{}clearTimeout(t);see()};
+  new MutationObserver(L=>{for(const m of L)if(m.type==='characterData')trN(m.target);else if(m.type==='attributes')trE(m.target);else m.addedNodes.forEach(trT);fitZ()}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATT});render();if(S.ses)drawRun();trT(document.body);fitZ();addEventListener('resize',fitZ)}catch{}clearTimeout(t);see()};
 
 const $=i=>document.getElementById(i),KEY='anodos.v8',MIN=6e4;
 /* one painting for each kind of thing you do. Sources in THIRD-PARTY.txt */
